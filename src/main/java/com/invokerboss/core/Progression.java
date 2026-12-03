@@ -125,13 +125,22 @@ public final class Progression {
 	}
 
 	/** Back to a level-1 hero: no learned abilities, no cooldowns, empty orbs/slots. */
-	public static void reset(ServerPlayer player) {
+	/** Switches the player to another hero, keeping hero level (XP and learned abilities restart). */
+	public static boolean switchHero(ServerPlayer player, net.minecraft.resources.Identifier heroId) {
+		Hero next = DotaRegistries.HEROES.getValue(heroId);
+		if (next == null) return false;
 		HeroData data = HeroManager.get(player);
-		Hero hero = HeroManager.hero(data);
-		if (hero != null) hero.cleanup(player);
-		int start = hero == null ? 1 : totalPoints(hero, 1);
-		HeroManager.set(player, HeroData.fresh(data.hero(), start));
+		Hero old = HeroManager.hero(data);
+		if (old != null) old.cleanup(player);
+		int level = Math.max(1, Math.min(data.level(), maxLevel(next)));
+		int points = totalPoints(next, level);
+		HeroManager.set(player, HeroData.fresh(heroId, points).withProgress(level, 0, points));
 		HeroManager.refresh(player);
+		fillResources(player);
+		return true;
+	}
+
+	private static void fillResources(ServerPlayer player) {
 		long now = player.level().getGameTime();
 		HeroManager.update(player, d -> {
 			for (var entry : d.resources().entrySet()) {
@@ -140,6 +149,16 @@ public final class Progression {
 			}
 			return d;
 		});
+	}
+
+	public static void reset(ServerPlayer player) {
+		HeroData data = HeroManager.get(player);
+		Hero hero = HeroManager.hero(data);
+		if (hero != null) hero.cleanup(player);
+		int start = hero == null ? 1 : totalPoints(hero, 1);
+		HeroManager.set(player, HeroData.fresh(data.hero(), start));
+		HeroManager.refresh(player);
+		fillResources(player);
 	}
 
 	/** Spends a skill point on {@code abilityId} if the hero allows it. */

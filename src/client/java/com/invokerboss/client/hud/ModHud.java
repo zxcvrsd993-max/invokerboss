@@ -31,6 +31,7 @@ public final class ModHud {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		if (player == null || mc.level == null || player.isSpectator()) return;
+		if (!com.invokerboss.client.config.ClientConfig.get().showHud) return;
 		HeroData data = HeroManager.getSynced(player);
 		if (data == null) return;
 		Hero hero = DotaRegistries.HEROES.getValue(data.hero());

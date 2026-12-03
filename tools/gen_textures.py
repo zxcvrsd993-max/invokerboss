@@ -263,6 +263,8 @@ def ability_icons():
         d = ImageDraw.Draw(img)
         icon_bg(d, S, colors)
         draw_fn(d)
+        if name == "invoke":
+            img.save(os.path.join(ROOT, "..", "icon.png"))  # mod icon
         img = img.resize((32, 32), Image.LANCZOS)
         fr = ImageDraw.Draw(img)
         fr.rectangle([0, 0, 31, 31], outline=(0, 0, 0, 255))

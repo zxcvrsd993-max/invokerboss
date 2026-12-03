@@ -16,7 +16,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-/** Units cycloned by Tornado: held spinning in the air (invulnerable, helpless), then dropped with landing damage. */
+/**
+ * Units cycloned by Tornado: held spinning in the air (invulnerable, helpless), then dropped with landing damage.
+ * The unit is re-positioned every tick instead of toggling NoGravity, so nothing sticks to the saved entity if its
+ * chunk unloads or the player logs out mid-air.
+ */
 public final class TornadoLift {
 	private static final double HEIGHT = 2.6;
 	private static final Map<UUID, State> ACTIVE = new HashMap<>();
@@ -35,7 +39,6 @@ public final class TornadoLift {
 		ACTIVE.put(victim.getUUID(), new State(level.dimension(), caster == null ? null : caster.getUUID(), now, now + ticks,
 				landDamage, victim.getX(), victim.getY(), victim.getZ()));
 		victim.addEffect(new MobEffectInstance(ModEffects.CYCLONE, ticks + 2, 0, false, false, true), caster);
-		victim.setNoGravity(true);
 	}
 
 	public static void tick(MinecraftServer server) {
@@ -47,14 +50,12 @@ public final class TornadoLift {
 			ServerLevel level = server.getLevel(s.dim());
 			Entity e = level == null ? null : level.getEntity(entry.getKey());
 			if (!(e instanceof LivingEntity victim) || !victim.isAlive()) {
-				if (e != null) e.setNoGravity(false);
 				it.remove();
 				continue;
 			}
 			long now = level.getGameTime();
 			if (now >= s.end()) {
 				it.remove();
-				victim.setNoGravity(false);
 				victim.removeEffect(ModEffects.CYCLONE);
 				victim.teleportTo(s.x(), s.y() + 0.1, s.z());
 				victim.resetFallDistance();

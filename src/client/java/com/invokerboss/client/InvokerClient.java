@@ -18,6 +18,7 @@ import net.minecraft.client.Minecraft;
 public class InvokerClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		com.invokerboss.client.config.ClientConfig.load();
 		ModKeys.init();
 		ClientNetworking.init();
 		ModHud.init();

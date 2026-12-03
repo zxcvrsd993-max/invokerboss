@@ -2,6 +2,7 @@ package com.invokerboss.client.render;
 
 import static com.invokerboss.client.render.fx.FxDraw.argb;
 
+import com.invokerboss.client.config.ClientConfig;
 import com.invokerboss.client.render.fx.FxDraw;
 import com.invokerboss.hero.invoker.InvokerAttachments;
 import com.invokerboss.hero.invoker.InvokerState;
@@ -39,9 +40,9 @@ public final class OrbRenderer {
 	private static void extract(LevelExtractionContext ctx) {
 		FRAME.clear();
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null) return;
+		if (mc.player == null || !ClientConfig.get().showOrbs) return;
 		float partial = ctx.deltaTracker().getGameTimeDeltaPartialTick(false);
-		boolean firstPerson = mc.options.getCameraType().isFirstPerson();
+		boolean firstPerson = mc.options.getCameraType().isFirstPerson() && !ClientConfig.get().showOwnOrbsInFirstPerson;
 		for (Player player : ctx.level().players()) {
 			if (player == mc.player && firstPerson) continue;
 			if (player.isSpectator() || player.isInvisibleTo(mc.player)) continue;

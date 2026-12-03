@@ -123,5 +123,7 @@
 	"subtitles.invokerboss.forge_spirit_attack": "Атака духа",
 	"subtitles.invokerboss.meteor_incoming": "Летит метеор",
 	"subtitles.invokerboss.meteor_impact": "Удар метеора",
-	"subtitles.invokerboss.deafening_blast": "Deafening Blast"
+	"subtitles.invokerboss.deafening_blast": "Deafening Blast",
+	"msg.invokerboss.cmd.hero": "Герой %s: %s",
+	"msg.invokerboss.cmd.no_hero": "Неизвестный герой %s"
 }

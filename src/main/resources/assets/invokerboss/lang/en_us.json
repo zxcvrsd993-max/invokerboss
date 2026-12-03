@@ -143,5 +143,7 @@
 	"subtitles.invokerboss.forge_spirit_attack": "Forge Spirit attacks",
 	"subtitles.invokerboss.meteor_incoming": "Meteor incoming",
 	"subtitles.invokerboss.meteor_impact": "Meteor impact",
-	"subtitles.invokerboss.deafening_blast": "Deafening Blast"
+	"subtitles.invokerboss.deafening_blast": "Deafening Blast",
+	"msg.invokerboss.cmd.hero": "Set hero of %s to %s",
+	"msg.invokerboss.cmd.no_hero": "Unknown hero %s"
 }

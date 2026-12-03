@@ -91,6 +91,18 @@ public class ProgressionClientGameTest implements FabricClientGameTest {
 				HeroData d = HeroManager.get(player(s));
 				check(d.level() == 1 && d.abilityLevels().isEmpty() && d.skillPoints() == 1, "reset " + d);
 			});
+
+			// hero switch keeps the level and refunds every point
+			sp.getServer().runCommand("invoker level set 7 @a");
+			sp.getServer().runCommand("invoker points add 0 @a");
+			ctx.runOnClient(mc -> ClientPlayNetworking.send(new LearnAbilityPayload(Orb.WEX.abilityId())));
+			ctx.waitTicks(3);
+			sp.getServer().runCommand("invoker hero invokerboss:invoker @a");
+			ctx.waitTicks(2);
+			sp.getServer().runOnServer(s -> {
+				HeroData d = HeroManager.get(player(s));
+				check(d.level() == 7 && d.abilityLevels().isEmpty() && d.skillPoints() == 7, "hero switch " + d);
+			});
 		}
 	}
 }
