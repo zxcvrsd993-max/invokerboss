@@ -5,7 +5,7 @@
 	"name": "Invoker Boss tests",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-client-gametest": ["com.invokerboss.test.InvokerClientGameTest"]
+		"fabric-client-gametest": ["com.invokerboss.test.InvokerClientGameTest", "com.invokerboss.test.ProgressionClientGameTest"]
 	},
 	"depends": {"invokerboss": "*"}
 }

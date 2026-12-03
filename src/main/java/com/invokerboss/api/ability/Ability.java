@@ -67,6 +67,11 @@ public abstract class Ability {
 		return Balance.of(client).ability(id());
 	}
 
+	/** Whether a successful cast grants hero XP (spells yes; orbs/Invoke/toggles no). */
+	public boolean grantsCastXp() {
+		return kind != AbilityKind.UTILITY;
+	}
+
 	/** Whether the player's build allows this ability at all (e.g. required orb levels). */
 	public boolean isUnlocked(HeroData data) {
 		return maxLevel <= 0 || data.abilityLevel(id()) > 0;

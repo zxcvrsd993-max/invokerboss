@@ -4,7 +4,10 @@ import com.invokerboss.api.DotaRegistries;
 import com.invokerboss.api.balance.BalanceReloadListener;
 import com.invokerboss.api.item.DotaItems;
 import com.invokerboss.api.resource.ResourceTypes;
+import com.invokerboss.command.InvokerCommand;
+import com.invokerboss.config.InvokerConfig;
 import com.invokerboss.core.HeroManager;
+import com.invokerboss.core.Progression;
 import com.invokerboss.data.ModAttachments;
 import com.invokerboss.hero.invoker.InvokerAttachments;
 import com.invokerboss.hero.invoker.InvokerHero;
@@ -12,6 +15,8 @@ import com.invokerboss.hero.invoker.InvokerSpells;
 import com.invokerboss.network.ModNetworking;
 import com.invokerboss.util.Ids;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -36,6 +41,10 @@ public class InvokerMod implements ModInitializer {
 		Registry.register(DotaRegistries.HEROES, InvokerHero.ID, new InvokerHero());
 		DotaItems.init();
 		ModNetworking.init();
+		Progression.init();
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> InvokerCommand.register(dispatcher));
+		ServerLivingEntityEvents.AFTER_DEATH.register(Progression::onKill);
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> InvokerConfig.load());
 
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(Ids.of("balance"), new BalanceReloadListener());
 

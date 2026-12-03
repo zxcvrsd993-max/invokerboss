@@ -6,6 +6,7 @@ import com.invokerboss.client.hud.HudRegistry;
 import com.invokerboss.client.hud.ModHud;
 import com.invokerboss.client.keybind.ModKeys;
 import com.invokerboss.client.network.ClientNetworking;
+import com.invokerboss.client.screen.HeroScreen;
 import com.invokerboss.hero.invoker.InvokerHero;
 import com.invokerboss.network.HeroKeyPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -35,7 +36,7 @@ public class InvokerClient implements ClientModInitializer {
 			}
 		}
 		while (ModKeys.HERO_SCREEN.consumeClick()) {
-			// hero screen arrives in phase 2
+			if (mc.gui.screen() == null) mc.gui.setScreen(new HeroScreen());
 		}
 	}
 }

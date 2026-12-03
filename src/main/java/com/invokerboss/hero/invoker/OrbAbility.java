@@ -17,6 +17,9 @@ public class OrbAbility extends Ability {
 	public Orb orb() { return orb; }
 
 	@Override
+	public boolean grantsCastXp() { return false; }
+
+	@Override
 	public float cost(AbilityContext ctx) { return 0; }
 
 	@Override

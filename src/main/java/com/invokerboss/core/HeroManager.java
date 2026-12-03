@@ -10,6 +10,7 @@ import com.invokerboss.api.hero.Hero;
 import com.invokerboss.api.hero.HeroKey;
 import com.invokerboss.api.resource.ResourcePool;
 import com.invokerboss.api.resource.ResourceType;
+import com.invokerboss.config.InvokerConfig;
 import com.invokerboss.data.Cooldown;
 import com.invokerboss.data.HeroData;
 import com.invokerboss.data.ModAttachments;
@@ -105,14 +106,16 @@ public final class HeroManager {
 			return false;
 		}
 		Cooldown cd = data.cooldown(ability.id());
-		if (cd != null && cd.active(now)) {
+		if (cd != null && cd.active(now) && !(player.isCreative() && InvokerConfig.get().creativeIgnoresCosts)) {
 			player.sendOverlayMessage(Component.translatable("msg.invokerboss.cooldown", ability.displayName(),
 					String.format("%.1f", cd.remainingSeconds(now, 0))));
 			return false;
 		}
+		boolean free = player.isCreative() && InvokerConfig.get().creativeIgnoresCosts;
 		AbilityContext ctx = new AbilityContext(player, data, ability, now);
 		float cost = ability.cost(ctx);
 		ResourceType type = ability.resourceType();
+		if (free) cost = 0;
 		if (cost > 0 && !data.resource(type).has(now, cost)) {
 			player.sendOverlayMessage(Component.translatable("msg.invokerboss.no_resource", type.displayName()));
 			return false;
@@ -121,7 +124,7 @@ public final class HeroManager {
 		if (result.message() != null) player.sendOverlayMessage(result.message());
 		if (!result.success()) return false;
 		if (result.chargeCosts()) {
-			int cdTicks = ability.cooldownTicks(ctx);
+			int cdTicks = free ? 0 : ability.cooldownTicks(ctx);
 			HeroData fresh = get(player);
 			if (cost > 0) fresh = fresh.withResource(type, fresh.resource(type).spend(now, cost));
 			if (cdTicks > 0) {
