@@ -37,6 +37,12 @@ public class InvokerMod implements ModInitializer {
 		ResourceTypes.init();
 		ModAttachments.init();
 		InvokerAttachments.init();
+		com.invokerboss.registry.ModEffects.init();
+		com.invokerboss.effect.EffectAttachments.init();
+		com.invokerboss.registry.ModBlocks.init();
+		com.invokerboss.registry.ModEntities.init();
+		com.invokerboss.block.TempBlocks.init();
+		com.invokerboss.core.combat.StatusRules.init();
 		InvokerSpells.init();
 		Registry.register(DotaRegistries.HEROES, InvokerHero.ID, new InvokerHero());
 		DotaItems.init();

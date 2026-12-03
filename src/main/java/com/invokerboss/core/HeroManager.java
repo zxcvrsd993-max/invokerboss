@@ -89,6 +89,10 @@ public final class HeroManager {
 
 	public static void handleKey(ServerPlayer player, HeroKey key) {
 		if (!player.isAlive() || player.isSpectator()) return;
+		if (com.invokerboss.core.combat.StatusRules.isStunned(player)) {
+			player.sendOverlayMessage(Component.translatable("msg.invokerboss.stunned"));
+			return;
+		}
 		Hero hero = hero(get(player));
 		if (hero != null) hero.onKey(player, key);
 	}

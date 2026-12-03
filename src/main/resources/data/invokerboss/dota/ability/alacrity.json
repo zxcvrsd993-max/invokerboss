@@ -1,4 +1,16 @@
 {
 	"mana_cost": 100,
-	"cooldown": 17
+	"cooldown": 17,
+	"range": 16,
+	"duration": 9,
+	"attack_speed": {
+		"scale": "invokerboss:wex",
+		"base": 0.1,
+		"per_level": 0.1
+	},
+	"bonus_damage": {
+		"scale": "invokerboss:exort",
+		"base": 0.5,
+		"per_level": 0.5
+	}
 }

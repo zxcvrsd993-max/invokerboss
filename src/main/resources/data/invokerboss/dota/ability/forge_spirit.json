@@ -1,4 +1,27 @@
 {
 	"mana_cost": 75,
-	"cooldown": 30
+	"cooldown": 30,
+	"double_spirit_level": 4,
+	"health": {
+		"scale": "invokerboss:quas",
+		"base": 10,
+		"per_level": 2.0
+	},
+	"duration": {
+		"scale": "invokerboss:quas",
+		"base": 20,
+		"per_level": 5.0
+	},
+	"armor": {
+		"scale": "invokerboss:exort",
+		"base": 1,
+		"per_level": 1.0
+	},
+	"damage": {
+		"scale": "invokerboss:exort",
+		"base": 2,
+		"per_level": 1.0
+	},
+	"attack_range": 12,
+	"attack_interval": 1.25
 }

@@ -1,4 +1,23 @@
 {
+	"_comment": "QQQ. Durations in seconds, damage in HP.",
 	"mana_cost": 100,
-	"cooldown": 18
+	"cooldown": 18,
+	"range": 16,
+	"duration": {
+		"scale": "invokerboss:quas",
+		"base": 3,
+		"per_level": 0.5
+	},
+	"proc_damage": {
+		"scale": "invokerboss:quas",
+		"base": 1,
+		"per_level": 0.5
+	},
+	"freeze_duration": 0.4,
+	"proc_cooldown": {
+		"scale": "invokerboss:quas",
+		"base": 0.8,
+		"per_level": -0.0667
+	},
+	"damage_threshold": 0.5
 }

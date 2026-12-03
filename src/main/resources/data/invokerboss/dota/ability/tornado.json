@@ -1,4 +1,20 @@
 {
 	"mana_cost": 150,
-	"cooldown": 27
+	"cooldown": 27,
+	"speed": 0.7,
+	"distance": {
+		"scale": "invokerboss:wex",
+		"base": 10,
+		"per_level": 3.0
+	},
+	"lift_duration": {
+		"scale": "invokerboss:quas",
+		"base": 0.8,
+		"per_level": 0.25
+	},
+	"landing_damage": {
+		"scale": "invokerboss:wex",
+		"base": 2,
+		"per_level": 1.0
+	}
 }

@@ -1,4 +1,12 @@
 {
 	"mana_cost": 175,
-	"cooldown": 25
+	"cooldown": 25,
+	"range": 64,
+	"delay": 1.7,
+	"radius": 2.5,
+	"damage": {
+		"scale": "invokerboss:exort",
+		"base": 4,
+		"per_level": 2.0
+	}
 }

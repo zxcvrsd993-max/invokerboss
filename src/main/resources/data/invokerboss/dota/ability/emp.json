@@ -1,4 +1,19 @@
 {
 	"mana_cost": 125,
-	"cooldown": 30
+	"cooldown": 30,
+	"range": 30,
+	"delay": 2.9,
+	"radius": 5,
+	"mana_burn": {
+		"scale": "invokerboss:wex",
+		"base": 100,
+		"per_level": 50.0
+	},
+	"damage_per_mana": 0.02,
+	"mob_damage": {
+		"scale": "invokerboss:wex",
+		"base": 2,
+		"per_level": 1.0
+	},
+	"mana_restore": 0.5
 }

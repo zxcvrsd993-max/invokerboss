@@ -1,4 +1,22 @@
 {
 	"mana_cost": 175,
-	"cooldown": 25
+	"cooldown": 25,
+	"distance": 4,
+	"length": 14,
+	"duration": {
+		"scale": "invokerboss:quas",
+		"base": 3,
+		"per_level": 1.0
+	},
+	"slow": {
+		"scale": "invokerboss:quas",
+		"base": 0.25,
+		"per_level": 0.1
+	},
+	"slow_duration": 2,
+	"damage_per_second": {
+		"scale": "invokerboss:exort",
+		"base": 0.5,
+		"per_level": 0.5
+	}
 }

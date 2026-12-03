@@ -1,4 +1,23 @@
 {
 	"mana_cost": 200,
-	"cooldown": 32
+	"cooldown": 32,
+	"duration": 30,
+	"self_speed": {
+		"scale": "invokerboss:wex",
+		"values": [
+			-0.3,
+			-0.2,
+			-0.1,
+			0,
+			0.1,
+			0.2,
+			0.3
+		]
+	},
+	"aura_radius": 6,
+	"enemy_slow": {
+		"scale": "invokerboss:quas",
+		"base": 0.2,
+		"per_level": 0.05
+	}
 }

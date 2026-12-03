@@ -1,4 +1,23 @@
 {
 	"mana_cost": 300,
-	"cooldown": 40
+	"cooldown": 40,
+	"speed": 0.9,
+	"distance": 14,
+	"start_width": 1.5,
+	"end_width": 3.5,
+	"damage": {
+		"scale": "invokerboss:exort",
+		"base": 2,
+		"per_level": 1.0
+	},
+	"knockback": {
+		"scale": "invokerboss:quas",
+		"base": 0.6,
+		"per_level": 0.2333
+	},
+	"disarm_duration": {
+		"scale": "invokerboss:wex",
+		"base": 1,
+		"per_level": 0.5
+	}
 }
