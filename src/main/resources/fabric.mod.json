@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "invokerboss",
+	"version": "${version}",
+	"name": "Invoker Boss",
+	"description": "Play as Invoker: orbs, Invoke and 10 spells. Extensible hero/ability/item framework.",
+	"authors": ["invokerboss contributors"],
+	"license": "MIT",
+	"icon": "assets/invokerboss/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.invokerboss.InvokerMod"],
+		"client": ["com.invokerboss.client.InvokerClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
