@@ -22,6 +22,7 @@ public class InvokerClient implements ClientModInitializer {
 		ClientNetworking.init();
 		ModHud.init();
 		com.invokerboss.client.render.ModRenderers.init();
+		com.invokerboss.client.particle.SpellParticle.register();
 		HudRegistry.register(InvokerHero.ID, new InvokerHud());
 		ClientTickEvents.END_CLIENT_TICK.register(InvokerClient::tick);
 	}

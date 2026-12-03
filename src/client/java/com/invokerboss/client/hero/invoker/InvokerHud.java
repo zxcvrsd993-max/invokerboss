@@ -45,8 +45,9 @@ public final class InvokerHud implements HeroHud {
 			int x = ox + i * (ORB + GAP);
 			if (i < state.orbs().size()) {
 				Orb orb = state.orbs().get(i);
-				g.fill(x, oy, x + ORB, oy + ORB, orb.color());
-				g.fill(x + 2, oy + 2, x + ORB - 2, oy + ORB - 2, HudDraw.brighten(orb.color()));
+				Ability orbAbility = DotaRegistries.ABILITIES.getValue(orb.abilityId());
+				if (orbAbility != null) HudDraw.icon(g, orbAbility, x, oy, ORB, false);
+				else g.fill(x, oy, x + ORB, oy + ORB, orb.color());
 			} else {
 				g.fill(x, oy, x + ORB, oy + ORB, 0x80202020);
 			}
@@ -60,26 +61,18 @@ public final class InvokerHud implements HeroHud {
 		Ability ability = id == null ? null : DotaRegistries.ABILITIES.getValue(id);
 		if (ability != null) {
 			boolean unlocked = ability.isUnlocked(data);
-			int color = unlocked ? ability.color() : 0xFF505050;
-			g.fill(x + 1, y + 1, x + SLOT - 1, y + SLOT - 1, HudDraw.darken(color, 0.55f));
+			HudDraw.icon(g, ability, x + 1, y + 1, SLOT - 2, !unlocked);
 			Cooldown cd = data.cooldown(id);
 			boolean cooling = cd != null && cd.active(now);
-			if (!cooling) g.centeredText(font, initials(ability.displayName().getString()), x + SLOT / 2, y + 6, 0xFFFFFFFF);
 			if (cooling) {
 				HudDraw.cooldownOverlay(g, x + 1, y + 1, SLOT - 2, cd.fraction(now, partial));
 				float s = cd.remainingSeconds(now, partial);
 				String t = s >= 10 ? String.valueOf((int) Math.ceil(s)) : String.format("%.1f", s);
-				g.centeredText(font, t, x + SLOT / 2, y + 6, 0xFFFFE070);
+				g.centeredText(font, t, x + SLOT / 2, y + 6, 0xFFFFFFFF);
 			}
 		}
 		String keyName = ModKeys.HERO_KEYS.get(key).getTranslatedKeyMessage().getString();
 		if (keyName.length() > 2) keyName = keyName.substring(0, 2);
 		g.text(font, keyName, x + (SLOT - font.width(keyName)) / 2, y + SLOT + 2, 0xFFB0B0B0);
-	}
-
-	private static String initials(String name) {
-		StringBuilder sb = new StringBuilder();
-		for (String part : name.split(" ")) if (!part.isEmpty()) sb.append(Character.toUpperCase(part.charAt(0)));
-		return sb.length() > 2 ? sb.substring(0, 2) : sb.toString();
 	}
 }

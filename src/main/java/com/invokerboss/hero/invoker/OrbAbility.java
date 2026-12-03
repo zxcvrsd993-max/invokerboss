@@ -28,6 +28,7 @@ public class OrbAbility extends Ability {
 	@Override
 	public CastResult cast(AbilityContext ctx) {
 		InvokerHero.updateState(ctx.caster(), s -> s.pushOrb(orb));
+		com.invokerboss.core.fx.SpellFx.play(ctx.level(), ctx.caster().position().add(0, 2.2, 0), "orb_" + orb.name().toLowerCase(java.util.Locale.ROOT));
 		return CastResult.FREE;
 	}
 }

@@ -165,8 +165,8 @@ public class HeroScreen extends Screen {
 			int y = top + 34 + i * ROW;
 			boolean sel = a == selected;
 			g.fill(left + 6, y - 2, left + 178, y + ROW - 6, sel ? 0x40FFFFFF : 0x20000000);
-			g.fill(left + 8, y, left + 26, y + 18, a.color());
-			g.fill(left + 10, y + 2, left + 24, y + 16, HudDraw.brighten(a.color()));
+			g.fill(left + 8, y, left + 26, y + 18, 0xFF000000);
+			HudDraw.icon(g, a, left + 9, y + 1, 16, false);
 			g.text(font, a.displayName(), left + 30, y, 0xFFFFFFFF);
 			int lvl = d.abilityLevel(a.id());
 			for (int p = 0; p < a.maxLevel(); p++) {
@@ -187,6 +187,7 @@ public class HeroScreen extends Screen {
 			boolean unlocked = a.isUnlocked(d);
 			int color = unlocked ? a.color() : 0xFF404040;
 			g.fill(x, y, x + TILE, y + TILE, HudDraw.darken(color, 0.6f));
+			HudDraw.icon(g, a, x + 1, y + 1, TILE - 2, !unlocked);
 			g.outline(x, y, TILE, TILE, a == selected ? 0xFFFFFFFF : 0xFF000000);
 			if (a instanceof InvokerSpell spell) {
 				int ox = x + 3;
@@ -197,8 +198,6 @@ public class HeroScreen extends Screen {
 					}
 				}
 			}
-			String ini = initials(a.displayName().getString());
-			g.centeredText(font, ini, x + TILE / 2, y + 5, unlocked ? 0xFFFFFFFF : 0xFF808080);
 		}
 
 		// details
@@ -224,11 +223,5 @@ public class HeroScreen extends Screen {
 			if (y > top + H - 14) break;
 			y = g.textWithWordWrap(font, line, x, y, w - 4, 0xFFFFFFFF);
 		}
-	}
-
-	private static String initials(String name) {
-		StringBuilder sb = new StringBuilder();
-		for (String part : name.replace(".", "").split(" ")) if (!part.isEmpty()) sb.append(Character.toUpperCase(part.charAt(0)));
-		return sb.length() > 2 ? sb.substring(0, 2) : sb.toString();
 	}
 }

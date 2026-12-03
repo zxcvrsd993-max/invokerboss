@@ -37,6 +37,8 @@ public class InvokerMod implements ModInitializer {
 		ResourceTypes.init();
 		ModAttachments.init();
 		InvokerAttachments.init();
+		com.invokerboss.registry.ModParticles.init();
+		com.invokerboss.registry.ModSounds.init();
 		com.invokerboss.registry.ModEffects.init();
 		com.invokerboss.effect.EffectAttachments.init();
 		com.invokerboss.registry.ModBlocks.init();

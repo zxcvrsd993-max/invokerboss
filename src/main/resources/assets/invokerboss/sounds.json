@@ -1,0 +1,122 @@
+{
+  "orb_quas": {
+    "sounds": [
+      "invokerboss:orb_quas"
+    ],
+    "subtitle": "subtitles.invokerboss.orb_quas"
+  },
+  "orb_wex": {
+    "sounds": [
+      "invokerboss:orb_wex"
+    ],
+    "subtitle": "subtitles.invokerboss.orb_wex"
+  },
+  "orb_exort": {
+    "sounds": [
+      "invokerboss:orb_exort"
+    ],
+    "subtitle": "subtitles.invokerboss.orb_exort"
+  },
+  "invoke": {
+    "sounds": [
+      "invokerboss:invoke"
+    ],
+    "subtitle": "subtitles.invokerboss.invoke"
+  },
+  "cold_snap": {
+    "sounds": [
+      "invokerboss:cold_snap"
+    ],
+    "subtitle": "subtitles.invokerboss.cold_snap"
+  },
+  "cold_snap_proc": {
+    "sounds": [
+      "invokerboss:cold_snap_proc"
+    ],
+    "subtitle": "subtitles.invokerboss.cold_snap_proc"
+  },
+  "ghost_walk": {
+    "sounds": [
+      "invokerboss:ghost_walk"
+    ],
+    "subtitle": "subtitles.invokerboss.ghost_walk"
+  },
+  "ice_wall": {
+    "sounds": [
+      "invokerboss:ice_wall"
+    ],
+    "subtitle": "subtitles.invokerboss.ice_wall"
+  },
+  "emp_charge": {
+    "sounds": [
+      "invokerboss:emp_charge"
+    ],
+    "subtitle": "subtitles.invokerboss.emp_charge"
+  },
+  "emp_blast": {
+    "sounds": [
+      "invokerboss:emp_blast"
+    ],
+    "subtitle": "subtitles.invokerboss.emp_blast"
+  },
+  "tornado": {
+    "sounds": [
+      "invokerboss:tornado"
+    ],
+    "subtitle": "subtitles.invokerboss.tornado"
+  },
+  "tornado_land": {
+    "sounds": [
+      "invokerboss:tornado_land"
+    ],
+    "subtitle": "subtitles.invokerboss.tornado_land"
+  },
+  "alacrity": {
+    "sounds": [
+      "invokerboss:alacrity"
+    ],
+    "subtitle": "subtitles.invokerboss.alacrity"
+  },
+  "sun_strike_charge": {
+    "sounds": [
+      "invokerboss:sun_strike_charge"
+    ],
+    "subtitle": "subtitles.invokerboss.sun_strike_charge"
+  },
+  "sun_strike_blast": {
+    "sounds": [
+      "invokerboss:sun_strike_blast"
+    ],
+    "subtitle": "subtitles.invokerboss.sun_strike_blast"
+  },
+  "forge_spirit": {
+    "sounds": [
+      "invokerboss:forge_spirit"
+    ],
+    "subtitle": "subtitles.invokerboss.forge_spirit"
+  },
+  "forge_spirit_attack": {
+    "sounds": [
+      "invokerboss:forge_spirit_attack"
+    ],
+    "subtitle": "subtitles.invokerboss.forge_spirit_attack"
+  },
+  "meteor_incoming": {
+    "sounds": [
+      "invokerboss:meteor_incoming"
+    ],
+    "subtitle": "subtitles.invokerboss.meteor_incoming"
+  },
+  "meteor_impact": {
+    "sounds": [
+      "invokerboss:meteor_impact"
+    ],
+    "subtitle": "subtitles.invokerboss.meteor_impact"
+  },
+  "deafening_blast": {
+    "sounds": [
+      "invokerboss:deafening_blast"
+    ],
+    "subtitle": "subtitles.invokerboss.deafening_blast"
+  }
+}

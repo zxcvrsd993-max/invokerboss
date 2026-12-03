@@ -39,6 +39,7 @@ public class InvokeAbility extends Ability {
 		if (r.outcome() == InvokeRules.Outcome.ALREADY_FIRST) return CastResult.FREE;
 		InvokerHero.setState(ctx.caster(), state.withSlots(r.slots()));
 		if (r.outcome() == InvokeRules.Outcome.SWAPPED) return CastResult.FREE;
+		com.invokerboss.core.fx.SpellFx.play(ctx.level(), ctx.caster().position().add(0, 1.2, 0), "invoke");
 		return new CastResult(true, true, Component.translatable("msg.invokerboss.invoked", spell.displayName()));
 	}
 }
