@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "invokerboss-test",
+	"version": "1.0.0",
+	"name": "Invoker Boss tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["com.invokerboss.test.InvokerClientGameTest"]
+	},
+	"depends": {"invokerboss": "*"}
+}

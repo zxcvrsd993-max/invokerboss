@@ -1,6 +1,24 @@
 package com.invokerboss;
 
+import com.invokerboss.api.DotaRegistries;
+import com.invokerboss.api.balance.BalanceReloadListener;
+import com.invokerboss.api.item.DotaItems;
+import com.invokerboss.api.resource.ResourceTypes;
+import com.invokerboss.core.HeroManager;
+import com.invokerboss.data.ModAttachments;
+import com.invokerboss.hero.invoker.InvokerAttachments;
+import com.invokerboss.hero.invoker.InvokerHero;
+import com.invokerboss.hero.invoker.InvokerSpells;
+import com.invokerboss.network.ModNetworking;
+import com.invokerboss.util.Ids;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.core.Registry;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.PackType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,6 +28,29 @@ public class InvokerMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		LOG.info("Invoker Boss init");
+		DotaRegistries.init();
+		ResourceTypes.init();
+		ModAttachments.init();
+		InvokerAttachments.init();
+		InvokerSpells.init();
+		Registry.register(DotaRegistries.HEROES, InvokerHero.ID, new InvokerHero());
+		DotaItems.init();
+		ModNetworking.init();
+
+		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(Ids.of("balance"), new BalanceReloadListener());
+
+		ServerTickEvents.END_SERVER_TICK.register(HeroManager::tick);
+		ServerPlayerEvents.JOIN.register(player -> {
+			ModNetworking.syncBalance(player);
+			HeroManager.refresh(player);
+		});
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> HeroManager.refresh(newPlayer));
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				ModNetworking.syncBalance(player);
+				HeroManager.refresh(player);
+			}
+		});
+		LOG.info("Invoker Boss initialized");
 	}
 }

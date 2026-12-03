@@ -1,0 +1,9 @@
+{
+	"_comment": "Invoker hero-wide balance. Values with {scale: hero_level} use base + per_level * (level - 1).",
+	"max_level": 21,
+	"start_points": 1,
+	"points_per_level": 1,
+	"xp_to_next": {"scale": "hero_level", "base": 120, "per_level": 45},
+	"mana_max": {"scale": "hero_level", "base": 300, "per_level": 40},
+	"mana_regen": {"scale": "hero_level", "base": 2.0, "per_level": 0.3}
+}

@@ -22,6 +22,16 @@ loom {
 	}
 }
 
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "invokerboss-test"
+		enableGameTests = false // server gametests need an accepted EULA; enabled later
+		enableClientGameTests = true
+		eula = false
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

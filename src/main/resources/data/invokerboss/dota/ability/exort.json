@@ -1,0 +1,4 @@
+{
+	"_comment": "Exort orb passive: flat attack damage per active Exort orb, by Exort level 1..7",
+	"damage_per_orb": [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75]
+}

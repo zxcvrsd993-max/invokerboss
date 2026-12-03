@@ -1,0 +1,7 @@
+{
+	"_comment": "Invoke cooldown = cooldown - cooldown_per_orb_level * (quas+wex+exort levels), min cooldown_min. Seconds.",
+	"mana_cost": 0,
+	"cooldown": 7.0,
+	"cooldown_per_orb_level": 0.25,
+	"cooldown_min": 1.5
+}

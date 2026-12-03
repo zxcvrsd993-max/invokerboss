@@ -1,0 +1,5 @@
+{
+	"_comment": "Wex orb passive per active Wex orb, by Wex level 1..7 (fractions of base value)",
+	"move_speed_per_orb": [0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.105],
+	"attack_speed_per_orb": [0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14]
+}

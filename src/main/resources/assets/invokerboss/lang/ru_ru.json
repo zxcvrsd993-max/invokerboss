@@ -1,0 +1,35 @@
+{
+	"key.category.invokerboss.hero": "Invoker Boss",
+	"key.invokerboss.ability_1": "Quas / Способность 1",
+	"key.invokerboss.ability_2": "Wex / Способность 2",
+	"key.invokerboss.ability_3": "Exort / Способность 3",
+	"key.invokerboss.ability_4": "Invoke / Способность 4",
+	"key.invokerboss.ability_5": "Каст слота 1",
+	"key.invokerboss.ability_6": "Каст слота 2",
+	"key.invokerboss.hero_screen": "Экран героя",
+
+	"hero.invokerboss.invoker": "Инвокер",
+	"resource.invokerboss.mana": "Мана",
+
+	"ability.invokerboss.quas.desc": "Сфера льда. Каждая активная Quas восстанавливает здоровье. Ледяные заклинания усиливаются от Quas.",
+	"ability.invokerboss.wex.desc": "Сфера бури. Каждая активная Wex даёт скорость передвижения и атаки. Заклинания бури усиливаются от Wex.",
+	"ability.invokerboss.exort.desc": "Сфера огня. Каждая активная Exort даёт урон атаки. Огненные заклинания усиливаются от Exort.",
+	"ability.invokerboss.invoke.desc": "Объединяет три активные сферы в заклинание. Новое встаёт в слот 1, прежнее уходит в слот 2.",
+	"ability.invokerboss.cold_snap.desc": "Замораживает цель; каждый следующий урон снова замораживает её и наносит доп. урон.",
+	"ability.invokerboss.ghost_walk.desc": "Невидимость; ближайшие враги замедляются. Прерывается атакой или кастом.",
+	"ability.invokerboss.ice_wall.desc": "Стена льда перед вами замедляет и ранит врагов.",
+	"ability.invokerboss.emp.desc": "После задержки импульс сжигает ману и наносит урон врагам в области.",
+	"ability.invokerboss.tornado.desc": "Торнадо подбрасывает врагов в воздух и ранит их при приземлении.",
+	"ability.invokerboss.alacrity.desc": "Даёт союзнику бонус к скорости атаки и урону.",
+	"ability.invokerboss.sun_strike.desc": "После задержки столб огня сжигает всё в небольшой области.",
+	"ability.invokerboss.forge_spirit.desc": "Призывает огненных духов, которые атакуют ваших врагов.",
+	"ability.invokerboss.chaos_meteor.desc": "Вызывает метеор, который катится вперёд и сжигает всё на своём пути.",
+	"ability.invokerboss.deafening_blast.desc": "Звуковая волна наносит урон, отбрасывает и обезоруживает врагов.",
+
+	"msg.invokerboss.locked": "%s ещё не изучено",
+	"msg.invokerboss.cooldown": "%s перезаряжается (%s с)",
+	"msg.invokerboss.no_resource": "Недостаточно: %s",
+	"msg.invokerboss.need_orbs": "Для Invoke нужно 3 сферы",
+	"msg.invokerboss.invoked": "Призвано: %s",
+	"msg.invokerboss.cast": "%s!"
+}
